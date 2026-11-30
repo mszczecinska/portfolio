@@ -2,11 +2,10 @@
 import CaseStudySection from "../CaseStudySection.astro";
 import CaseStudyMedia from "../CaseStudyMedia.astro";
 import CaseStudyGallery from "../CaseStudyGallery.astro";
+import AurapuraDevices from "./AurapuraDevices.astro";
 import brief from "../../../assets/case-studies/Aurapura/analiza briefu i materiałów marki.png";
 import foundations from "../../../assets/case-studies/Aurapura/grid-photos-small.png";
 import components from "../../../assets/case-studies/Aurapura/grid-photo.png";
-import mobileGrid from "../../../assets/case-studies/Aurapura/mobile+tablet-grid.png";
-import desktopGrid from "../../../assets/case-studies/Aurapura/desktop-grid-aurapura.png";
 ---
 
 <CaseStudySection id="process" title="Proces" layout="split" mediaSide="left">
@@ -25,13 +24,12 @@ import desktopGrid from "../../../assets/case-studies/Aurapura/desktop-grid-aura
   <p>Komponenty budowałam na wspólnych tokenach i zmiennych. Figma Variables wykorzystałam zarówno do wariantów kolorystycznych, jak i wartości dostosowanych do różnych breakpointów. Dzięki temu mogłam adaptować elementy do mobile, tablet i desktop bez mnożenia osobnych wariantów dla każdej szerokości.</p>
   <p>Bibliotekę zastosowałam następnie w layoutach e-commerce. Widoki pokazują, jak wspólne zasady zachowują spójność wizualną przy zmieniającej się przestrzeni i układzie treści.</p>
   <div slot="visuals" class="aurapura-components">
+    <AurapuraDevices />
     <CaseStudyGallery items={[
       { src: "/assets/case-studies/aurapura/button-states.mp4", label: "AuraPura - animacja stanów i kolorów przycisków", kind: "video", ratio: "960 / 600" },
       { src: "/assets/case-studies/aurapura/toggle.mp4", label: "AuraPura - animacja przełącznika", kind: "video", ratio: "960 / 600" },
     ]} />
     <CaseStudyMedia label="AuraPura - typografia, warianty komponentów i tokeny wymiarów" src={components} ratio="4160 / 5340" />
-    <CaseStudyMedia label="AuraPura - siatki i layouty na tablet i telefon" src={mobileGrid} ratio="4148 / 3684" />
-    <CaseStudyMedia label="AuraPura - siatka i layout strony na desktop" src={desktopGrid} ratio="3612 / 3388" />
   </div>
 </CaseStudySection>
 

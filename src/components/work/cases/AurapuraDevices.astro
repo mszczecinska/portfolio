@@ -1,0 +1,182 @@
+---
+import { Picture } from "astro:assets";
+import desktop from "../../../assets/case-studies/Aurapura/aurapura-desktop.png";
+import tablet from "../../../assets/case-studies/Aurapura/aurapura-tablet.png";
+import phone from "../../../assets/case-studies/Aurapura/aurapura-phone.png";
+
+const devices = [
+  { src: desktop, name: "desktop", label: "AuraPura - sklep na desktopie", screen: [110, 73, 856, 515], columns: 12, viewport: 1024, margin: 64, gutter: 32, sizes: "(min-width: 1024px) 66vw, calc(100vw - 32px)" },
+  { src: tablet, name: "tablet", label: "AuraPura - sklep na tablecie", screen: [47, 52, 1042, 1488], columns: 12, viewport: 768, margin: 32, gutter: 12, sizes: "(min-width: 1024px) 22vw, (min-width: 768px) 400px, calc(100vw - 32px)" },
+  { src: phone, name: "phone", label: "AuraPura - sklep na telefonie", screen: [19, 69, 360, 729], columns: 4, viewport: 390, margin: 16, gutter: 16, sizes: "(min-width: 1024px) 14vw, 280px" },
+];
+---
+
+<aurapura-devices class="devices" role="region" aria-label="AuraPura - responsywne widoki sklepu">
+  <div class="devices__toolbar" data-device-controls hidden>
+    <button class="btn-primary devices__grid-toggle" type="button" data-grid-toggle aria-pressed="false" aria-controls="aurapura-device-track">Pokaż siatkę</button>
+  </div>
+  <div class="devices__track" id="aurapura-device-track" data-device-track tabindex="0" role="region" aria-label="AuraPura - galeria urządzeń">
+    {devices.map(device => (
+      <div class:list={["devices__slide", `devices__slide--${device.name}`]} data-device-slide>
+        <figure class="devices__frame" style={`--device-ratio: ${device.src.width / device.src.height}; --screen-left: ${device.screen[0] / device.src.width * 100}%; --screen-top: ${device.screen[1] / device.src.height * 100}%; --screen-width: ${device.screen[2] / device.src.width * 100}%; --screen-height: ${device.screen[3] / device.src.height * 100}%; --grid-columns: ${device.columns}; --grid-margin: ${device.margin / device.viewport * 100}%; --grid-gutter: ${device.gutter / (device.viewport - 2 * device.margin) * 100}%;`}>
+          <Picture src={device.src} alt={device.label} formats={["avif", "webp"]} fallbackFormat="png" widths={[320, 480, 800].filter(width => width < device.src.width).concat(device.src.width)} sizes={`auto, ${device.sizes}`} quality={90} loading="lazy" decoding="async" />
+          <div class="devices__screen-grid" aria-hidden="true">
+            <div class="devices__columns">
+              {Array.from({ length: device.columns }, () => <span></span>)}
+            </div>
+          </div>
+        </figure>
+      </div>
+    ))}
+  </div>
+  <div class="devices__dots" role="group" aria-label="Wybierz urządzenie" data-device-controls hidden>
+    {devices.map((device, index) => (
+      <button type="button" data-device-index={index} aria-controls="aurapura-device-track" aria-pressed={index === 0 ? "true" : "false"} aria-label={device.label}><span aria-hidden="true"></span></button>
+    ))}
+  </div>
+</aurapura-devices>
+
+<style>
+  .devices { --device-height: min(32rem, max(8rem, calc(100svh - 13rem))); display: grid; gap: var(--space-5); min-width: 0; }
+  .devices [hidden] { display: none !important; }
+  .devices__toolbar { display: flex; justify-content: center; }
+  .devices__grid-toggle { cursor: pointer; }
+  .devices__grid-toggle[aria-pressed="true"] { --button-hover-fill: var(--color-text); --button-hover-text: var(--color-background); background: var(--color-text); color: var(--color-background); }
+  .devices__track { display: flex; align-items: flex-start; min-width: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; overflow-anchor: none; transition: height 340ms var(--ease-editorial); }
+  .devices__track::-webkit-scrollbar { display: none; }
+  .devices__slide { display: grid; justify-items: center; flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
+  .devices__frame { position: relative; width: min(100%, calc(var(--device-height) * var(--device-ratio))); margin: 0; transition: opacity 260ms var(--ease-ui), transform 340ms var(--ease-editorial); }
+  .devices[data-ready] .devices__slide:not([data-active]) .devices__frame { opacity: .45; transform: translateY(6px) scale(.985); }
+  .devices__frame :global(picture), .devices__frame :global(img) { display: block; width: 100%; height: auto; }
+  .devices__screen-grid { position: absolute; left: var(--screen-left); top: var(--screen-top); width: var(--screen-width); height: var(--screen-height); overflow: hidden; pointer-events: none; opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity 240ms var(--ease-ui), clip-path 400ms var(--ease-editorial); }
+  .devices__slide--phone .devices__screen-grid { border-radius: 0 0 9% 9%; }
+  .devices[data-grid-visible] .devices__screen-grid { opacity: 1; clip-path: inset(0); }
+  .devices__columns { position: absolute; inset: 0 var(--grid-margin); display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gutter); }
+  .devices__columns span { min-width: 0; background: rgb(235 83 83 / 16%); border-inline: 1px solid rgb(194 52 52 / 30%); }
+  .devices__dots { display: flex; justify-content: center; }
+  .devices__dots button { display: grid; place-items: center; width: var(--control-height); height: var(--control-height); cursor: pointer; }
+  .devices__dots span { width: var(--space-3); height: var(--space-3); border: var(--border-width) solid var(--color-text-muted); border-radius: 50%; background: var(--color-background); }
+  .devices__dots [aria-pressed="true"] span { background: var(--color-text); border-color: var(--color-text); }
+  @media (min-width: 64rem) {
+    .devices__toolbar { grid-area: 1 / 1; align-self: start; justify-self: end; z-index: 1; }
+    /* Scale the devices as a composition: laptop first, smaller tablet and phone. */
+    .devices__track { display: grid; grid-area: 1 / 1; grid-template-columns: minmax(0, 5fr) minmax(0, 1.65fr) minmax(0, 1fr); align-items: end; gap: var(--space-8); overflow: visible; scroll-snap-type: none; transition: none; }
+    .devices__slide { height: auto; }
+    .devices__frame { width: 100%; }
+    .devices[data-ready] .devices__slide:not([data-active]) .devices__frame { opacity: 1; transform: none; }
+    .devices__dots { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .devices__screen-grid, .devices__frame, .devices__track { transition: none; } }
+</style>
+
+<script>
+  import { shouldAnimate } from "../../../scripts/motion";
+  import { uiText } from "../../../i18n/ui";
+
+  class AurapuraDevices extends HTMLElement {
+    private cleanup?: AbortController;
+    private observer?: ResizeObserver;
+    private preload?: IntersectionObserver;
+    private scrollFrame = 0;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+      this.cleanup = new AbortController();
+      const { signal } = this.cleanup;
+      const track = this.querySelector<HTMLElement>("[data-device-track]")!;
+      const toggle = this.querySelector<HTMLButtonElement>("[data-grid-toggle]")!;
+      const dots = [...this.querySelectorAll<HTMLButtonElement>("[data-device-index]")];
+      const slides = [...this.querySelectorAll<HTMLElement>("[data-device-slide]")];
+      const frames = [...this.querySelectorAll<HTMLElement>(".devices__frame")];
+      const desktop = matchMedia("(min-width: 64rem)");
+      let activeIndex = 0;
+      let targetIndex: number | null = null;
+      let lastWidth = track.clientWidth;
+
+      const updateHeight = () => {
+        if (desktop.matches) track.style.removeProperty("height");
+        else track.style.height = `${frames[activeIndex].offsetHeight}px`;
+      };
+      const updateDots = () => {
+        dots.forEach((dot, index) => dot.setAttribute("aria-pressed", String(index === activeIndex)));
+        slides.forEach((slide, index) => slide.toggleAttribute("data-active", index === activeIndex));
+        updateHeight();
+      };
+      const goTo = (index: number, animate = true) => {
+        if (desktop.matches) return;
+        activeIndex = Math.max(0, Math.min(dots.length - 1, index));
+        const smooth = animate && shouldAnimate();
+        targetIndex = smooth ? activeIndex : null;
+        track.scrollTo({ left: activeIndex * track.clientWidth, behavior: smooth ? "smooth" : "instant" });
+        updateDots();
+      };
+      const updateMode = () => {
+        track.tabIndex = desktop.matches ? -1 : 0;
+        activeIndex = 0;
+        targetIndex = null;
+        track.scrollLeft = 0;
+        updateDots();
+      };
+
+      toggle.addEventListener("click", () => {
+        const visible = !this.hasAttribute("data-grid-visible");
+        this.toggleAttribute("data-grid-visible", visible);
+        toggle.setAttribute("aria-pressed", String(visible));
+        toggle.textContent = uiText(visible ? "Ukryj siatkę" : "Pokaż siatkę");
+      }, { signal });
+      dots.forEach((dot, index) => dot.addEventListener("click", () => goTo(index), { signal }));
+      track.addEventListener("scroll", () => {
+        if (desktop.matches || this.scrollFrame) return;
+        this.scrollFrame = requestAnimationFrame(() => {
+          this.scrollFrame = 0;
+          if (targetIndex !== null) {
+            if (Math.abs(track.scrollLeft - targetIndex * track.clientWidth) > 1) return;
+            targetIndex = null;
+          }
+          activeIndex = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / Math.max(track.clientWidth, 1))));
+          updateDots();
+        });
+      }, { passive: true, signal });
+      track.addEventListener("pointerdown", () => targetIndex = null, { passive: true, signal });
+      track.addEventListener("keydown", event => {
+        if (desktop.matches) return;
+        const offsets: Record<string, number> = { ArrowRight: activeIndex + 1, ArrowLeft: activeIndex - 1, Home: 0, End: dots.length - 1 };
+        if (event.key in offsets) {
+          event.preventDefault();
+          goTo(offsets[event.key], false);
+        }
+      }, { signal });
+      desktop.addEventListener("change", updateMode, { signal });
+      this.observer = new ResizeObserver(() => {
+        // Height transitions must not cancel an in-progress horizontal scroll.
+        if (track.clientWidth !== lastWidth) {
+          lastWidth = track.clientWidth;
+          goTo(activeIndex, false);
+        }
+        updateHeight();
+      });
+      this.observer.observe(track);
+      frames.forEach(frame => this.observer!.observe(frame));
+      this.preload = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        this.querySelectorAll<HTMLImageElement>("img").forEach(image => image.loading = "eager");
+        this.preload?.disconnect();
+      }, { rootMargin: "400px 0px" });
+      this.preload.observe(this);
+      this.querySelectorAll<HTMLElement>("[data-device-controls]").forEach(control => control.hidden = false);
+      updateMode();
+      this.dataset.ready = "true";
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.abort();
+      this.cleanup = undefined;
+      this.observer?.disconnect();
+      this.preload?.disconnect();
+      cancelAnimationFrame(this.scrollFrame);
+      this.scrollFrame = 0;
+    }
+  }
+
+  if (!customElements.get("aurapura-devices")) customElements.define("aurapura-devices", AurapuraDevices);
+</script>
