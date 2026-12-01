@@ -9,7 +9,7 @@ import readyset from "../assets/case-studies/readyset/readyset-cover.jpg";
 
 import mova from "../assets/case-studies/mova/mova-cover.png";
 
-import pureaura from "../assets/case-studies/PureAura/okładka.jpg";
+import pureaura from "../assets/case-studies/PureAura/pureaura-cover.png";
 
 const covers: Record<string, ImageMetadata> = {
   "akademia": akademia,

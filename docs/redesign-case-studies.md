@@ -159,7 +159,7 @@ Okładka i statyczne grafiki są w `src/assets/case-studies/PureAura`, a filmy w
 
 | Sekcja | Materiały |
 | --- | --- |
-| Okładka | `okładka.jpg` (361:186 / 1216:520) |
+| Okładka | `pureaura-cover.png` (361:186 / 1216:520) |
 | Proces | Film `brand-drawn.mp4` z wariantem WebM i posterem |
 | Fundamenty systemu | Interaktywne przykłady typografii, aliasów kolorów i zaokrągleń w `PureAuraFoundations.astro` |
 | Komponenty | Filmy `button-states.mp4` i `toggle.mp4` oraz grafiki `button-construction.png` i `card-construction.png` |
