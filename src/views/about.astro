@@ -86,24 +86,24 @@ const workingMethods = [
     </section>
 
     <section class="about-process page-container" aria-labelledby="process-title">
-      <h2 id="process-title">Jak pracuję</h2>
+      <h2 id="process-title" data-about-entry>Jak pracuję</h2>
       <div class="about-process__content">
-        <p class="about-process__intro">Zakres mojej pracy zależy od projektu. Mam doświadczenie we współpracy z projektantami, developerami, analitykami i zespołami marketingowymi. Wybrane realizacje prowadzę też samodzielnie, od pierwszej koncepcji do działającej strony.</p>
-        <div class="process-dots" aria-label="Wybierz obszar współpracy">
+        <p class="about-process__intro" data-about-entry>Zakres mojej pracy zależy od projektu. Mam doświadczenie we współpracy z projektantami, developerami, analitykami i zespołami marketingowymi. Wybrane realizacje prowadzę też samodzielnie, od pierwszej koncepcji do działającej strony.</p>
+        <div class="process-dots" aria-label="Wybierz obszar współpracy" data-about-entry>
           {workingMethods.map((method, index) => <button type="button" class="process-dot" aria-label={method.title} aria-pressed={index === 0 ? "true" : "false"} aria-controls={`method-${index}`} data-process-dot={index}><span></span></button>)}
         </div>
-        <div class="process-slides" tabindex="0" aria-label="Obszary współpracy">
+        <div class="process-slides" tabindex="0" aria-label="Obszary współpracy" data-about-entry>
           {workingMethods.map((method, index) => <article class="process-slide" id={`method-${index}`}><h3 class="type-label">{method.title}</h3><p>{method.text}</p></article>)}
         </div>
       </div>
     </section>
 
     <section class="about-recommendations page-container page-container--reading" aria-label="Rekomendacje" aria-roledescription="karuzela" data-recommendations>
-      <div class="recommendation-controls">
+      <div class="recommendation-controls" data-about-entry>
         <button class="btn-primary recommendation-prev" type="button" aria-label="Poprzednia rekomendacja" disabled data-recommendation-prev><img src="/assets/about/arrow-down.svg" width="24" height="24" alt="" /></button>
         <button class="btn-primary" type="button" aria-label="Następna rekomendacja" data-recommendation-next><img src="/assets/about/arrow-right.svg" width="24" height="24" alt="" /></button>
       </div>
-      <div aria-live="polite" aria-atomic="true">
+      <div aria-live="polite" aria-atomic="true" data-about-entry>
         {testimonials.map((item, index) => <div class="recommendation" hidden={index !== 0} data-recommendation role="group" aria-roledescription="slajd" aria-label={`${index + 1} z ${testimonials.length}`}>
           <figure>
             <blockquote>{item.quote}</blockquote>
@@ -114,8 +114,8 @@ const workingMethods = [
     </section>
 
     <section class="about-contact page-container" aria-labelledby="contact-title">
-      <div><h2 id="contact-title">Masz projekt do zaprojektowania albo szukasz projektantki do zespołu?</h2>
-        <a href={contactMailto} class="btn-primary about-contact__button">Porozmawiajmy <span class="about-contact__arrow" aria-hidden="true"><img src="/assets/home/arrow-down-left.svg" width="24" height="24" alt="" /><img class="about-contact__hover" src="/assets/home/arrow-down-left-hover.svg" width="24" height="24" alt="" /></span></a>
+      <div><h2 id="contact-title" data-about-entry>Masz projekt do zaprojektowania albo szukasz projektantki do zespołu?</h2>
+        <a href={contactMailto} class="btn-primary about-contact__button" data-about-entry>Porozmawiajmy <span class="about-contact__arrow" aria-hidden="true"><img src="/assets/home/arrow-down-left.svg" width="24" height="24" alt="" /><img class="about-contact__hover" src="/assets/home/arrow-down-left-hover.svg" width="24" height="24" alt="" /></span></a>
       </div>
     </section>
   </div>

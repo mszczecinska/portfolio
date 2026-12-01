@@ -196,6 +196,7 @@ button:not(:is(.btn-primary, .btn-secondary, .btn-icon)):not(:disabled):not([ari
   .about-page[data-entry-pending] .about-bio,
   .about-page[data-entry-pending] .about-socials,
   .about-page[data-entry-pending] .about-tools__grid li,
+  .about-page[data-entry-pending] [data-about-entry],
   [data-content-entry-pending] { opacity: 0; }
 }
 
