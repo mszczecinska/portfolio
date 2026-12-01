@@ -5,11 +5,11 @@ import obrys from "../assets/case-studies/obrys/okładka projektu.jpg";
 import miropoix from "../assets/case-studies/Miropoix/okładka.jpg";
 import insightx from "../assets/case-studies/INX/hero-inx.png";
 
-import readyset from "../assets/case-studies/readyset/okładka.jpg";
+import readyset from "../assets/case-studies/readyset/readyset-cover.jpg";
 
-import mova from "../assets/case-studies/mova/okładka.jpg";
+import mova from "../assets/case-studies/mova/mova-cover.png";
 
-import aurapura from "../assets/case-studies/Aurapura/okładka.jpg";
+import pureaura from "../assets/case-studies/PureAura/okładka.jpg";
 
 const covers: Record<string, ImageMetadata> = {
   "akademia": akademia,
@@ -18,7 +18,7 @@ const covers: Record<string, ImageMetadata> = {
   "insightx": insightx,
   "readyset": readyset,
   "mova": mova,
-  "aurapura": aurapura,
+  "pureaura": pureaura,
 };
 
 export function getProjectCover(slug: string): ImageMetadata | undefined {

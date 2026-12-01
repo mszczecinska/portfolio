@@ -83,14 +83,14 @@ export const projects: Project[] = [
     tags: ["UX/UI Design", "Web & Mobile", "EduTech"],
   },
   {
-    slug: "aurapura",
+    slug: "pureaura",
     category: "projects",
     card: {
-      title: "AuraPura",
+      title: "PureAura",
       badges: "UI / DESIGN SYSTEM / E-COMMERCE",
       description: "Od briefu marki do spójnego design systemu. Tokeny, Figma Variables, komponenty i widoki na trzy wielkości ekranu.",
     },
-    title: "AuraPura - projekt design systemu",
+    title: "PureAura - projekt design systemu",
     description:
       "Design system e-commerce zbudowany od fundamentów: tokeny, Figma Variables, komponenty i responsywne layouty.",
     tags: ["UI Design", "Design system", "Web", "E-commerce"],

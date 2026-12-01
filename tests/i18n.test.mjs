@@ -30,7 +30,7 @@ const pagePairs = [
   ['/o-mnie', '/en/about'],
   ['/realizacje', '/en/work'],
   ['/eksperymenty', '/en/experiments'],
-  ...['akademia', 'aurapura', 'insightx', 'miropoix', 'mova', 'obrys', 'readyset']
+  ...['akademia', 'pureaura', 'insightx', 'miropoix', 'mova', 'obrys', 'readyset']
     .map(slug => [`/${slug}`, `/en/${slug}`]),
 ];
 const pageFile = path => new URL(`.${path.replace(/\/$/, '')}/index.html`, dist);
