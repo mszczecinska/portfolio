@@ -1,13 +1,11 @@
 import { shouldAnimate } from "./motion";
-import { trackVideoPause } from "./video-pause";
 
 export function setupHomeServices() {
   const root = document.querySelector<HTMLElement>("[data-home-services]");
   if (!root || root.dataset.initialized) return;
   root.dataset.initialized = "true";
-  const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-service-trigger]")];
+  const rows = [...root.querySelectorAll<HTMLAnchorElement>("a.service")];
   const panels = [...root.querySelectorAll<HTMLElement>("[data-service-preview]")];
-  const rows = buttons.map(button => button.closest<HTMLElement>(".service")!);
   const stage = root.querySelector<HTMLElement>("[data-service-stage]")!;
   const content = root.querySelector<HTMLElement>(".services-content")!;
   const desktop = matchMedia("(min-width: 64rem)");
@@ -17,7 +15,6 @@ export function setupHomeServices() {
   const { signal } = listeners;
   const players = [...root.querySelectorAll<HTMLVideoElement>("video")].map(video => ({
     video,
-    pauseState: trackVideoPause(video, signal),
     panel: video.closest<HTMLElement>("[data-service-preview]")!,
     active: false,
   }));
@@ -35,17 +32,16 @@ export function setupHomeServices() {
   };
   const updatePlayback = (motionChanged = false) => {
     players.forEach(player => {
-      const { video, panel, pauseState } = player;
+      const { video, panel } = player;
       const active = !document.hidden && !panel.inert && visibleVideos.has(video);
       if (active === player.active && !motionChanged) return;
       player.active = active;
-      if (!active) { pauseState.pauseAutomatically(); return; }
+      if (!active) { video.pause(); return; }
       loadVideo(video);
-      if (reducedMotion.matches) { pauseState.pauseAutomatically(); return; }
-      if (pauseState.userPaused) return;
+      if (reducedMotion.matches) { video.pause(); return; }
       void video.play().then(() => {
-        if (signal.aborted || !player.active || reducedMotion.matches) pauseState.pauseAutomatically();
-      }).catch(() => { /* Native controls remain available when autoplay is blocked. */ });
+        if (signal.aborted || !player.active || reducedMotion.matches) video.pause();
+      }).catch(() => { /* Keep the poster visible if autoplay is blocked. */ });
     });
   };
   const positionStage = (index: number, animate: boolean) => {
@@ -56,22 +52,15 @@ export function setupHomeServices() {
     const bounded = Math.max(0, Math.min(top, content.offsetHeight - stage.offsetHeight));
     stage.style.transform = `translateY(${bounded}px)`;
   };
-  const setExpanded = (index: number, expanded: boolean) => {
-    buttons[index].setAttribute("aria-expanded", String(expanded));
-    panels[index].hidden = !expanded;
-    panels[index].inert = !expanded;
-    panels[index].setAttribute("aria-hidden", String(!expanded));
-  };
-  const toggleMobile = (index: number) => {
-    const opening = buttons[index].getAttribute("aria-expanded") !== "true";
-    setExpanded(index, opening);
-    updatePlayback();
-  };
   const select = (index: number, animate: boolean) => {
     const previous = selected;
     contentAnimations.forEach(animation => animation.cancel());
     contentAnimations = [];
-    buttons.forEach((_, i) => setExpanded(i, i === index));
+    panels.forEach((panel, i) => {
+      rows[i].classList.toggle("is-active", i === index);
+      panel.hidden = desktop.matches && i !== index;
+      panel.inert = panel.hidden;
+    });
     selected = index;
     if (desktop.matches) {
       positionStage(index, animate);
@@ -97,39 +86,24 @@ export function setupHomeServices() {
     updatePlayback();
   };
   const syncLayout = () => {
-    select(-1, false);
     panels.forEach((panel, i) => {
       if (desktop.matches) stage.append(panel);
-      else rows[i].querySelector(".service-details__inner")!.append(panel);
+      else rows[i].append(panel);
     });
+    select(-1, false);
   };
-  buttons.forEach((button, index) => {
-    button.disabled = false;
-    rows[index].addEventListener("pointerenter", event => {
+  rows.forEach((row, index) => {
+    row.addEventListener("pointerenter", event => {
       if (!desktop.matches || !finePointer.matches || event.pointerType === "touch" || selected === index) return;
       select(index, shouldAnimate());
     }, { signal });
-    button.addEventListener("focus", () => {
+    row.addEventListener("focus", () => {
       if (desktop.matches && selected !== index) select(index, false);
-    }, { signal });
-    button.addEventListener("click", () => {
-      if (!desktop.matches) toggleMobile(index);
-      else if (selected !== index) select(index, shouldAnimate());
-    }, { signal });
-    rows[index].addEventListener("click", event => {
-      if (desktop.matches || (event.target as Element).closest("a, button, video, [data-service-preview]")) return;
-      toggleMobile(index);
-    }, { signal });
-    button.addEventListener("keydown", event => {
-      const targets: Record<string, number> = { ArrowDown: (index + 1) % buttons.length, ArrowUp: (index - 1 + buttons.length) % buttons.length, Home: 0, End: buttons.length - 1 };
-      if (!(event.key in targets)) return;
-      event.preventDefault();
-      buttons[targets[event.key]].focus();
     }, { signal });
   });
   root.addEventListener("pointerleave", () => {
     if (!desktop.matches || !finePointer.matches) return;
-    const focused = buttons.findIndex(button => button.closest(".service")!.contains(document.activeElement) && !!document.activeElement?.matches(":focus-visible"));
+    const focused = rows.findIndex(row => row.matches(":focus-visible"));
     select(focused, shouldAnimate());
   }, { signal });
   root.addEventListener("focusout", event => {

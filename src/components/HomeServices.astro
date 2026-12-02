@@ -34,39 +34,34 @@ const services: Service[] = [
   </header>
   <div class="services-content">
     {services.map((service, index) => (
-      <div class="service" style={`--service-row: ${index + 1}`}>
+      <a class="service" href={languagePath(service.href, language)} aria-labelledby={`service-${service.id} project-${service.id}`}>
         <div class="service-selector">
-          <h3>
-            <button id={`service-${service.id}`} type="button" aria-expanded={index === 0 ? "true" : "false"} aria-controls={`service-preview-${service.id} service-description-${service.id}`} aria-describedby={`service-description-${service.id}`} disabled data-service-trigger>
-              <span class="service-number type-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <span>{service.title}</span>
-            </button>
+          <h3 id={`service-${service.id}`}>
+            <span class="service-number type-label" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+            <span>{service.title}</span>
           </h3>
-          <p id={`service-description-${service.id}`} class="service-description">{service.text}</p>
+          <p class="service-description">{service.text}</p>
         </div>
-        <div class="service-details"><div class="service-details__inner">
-          <p class="service-mobile-description">{service.text}</p>
-        <div id={`service-preview-${service.id}`} class="service-preview" role="region" aria-labelledby={`service-${service.id}`} hidden={index !== 0} data-service-preview>
+        <div class="service-preview" data-service-preview>
           <div class="service-media">
             {service.video ? (
-              <video controls muted playsinline loop={service.id === "web"} preload="none" poster={service.video.src.replace(/\.mp4$/, ".poster.webp")} aria-label={service.video.label}>
+              <video muted playsinline loop={service.id === "web"} preload="none" poster={service.video.src.replace(/\.mp4$/, ".poster.webp")} aria-label={service.video.label}>
                 <source data-src={service.video.src.replace(/\.mp4$/, ".webm")} type="video/webm" />
                 <source data-src={service.video.src} type="video/mp4" />
-                <a href={service.video.src}>Otwórz film</a>
               </video>
             ) : service.images.map((src, i) => (
               <Picture src={src} alt={service.alt[i]} formats={["avif", "webp"]} widths={[240, 480, 800, 1200]} sizes={`(min-width: 1024px) 12rem, ${sizes}`} quality={85} loading="lazy" decoding="async" />
             ))}
           </div>
         </div>
-        </div></div>
-        <a href={languagePath(service.href.split("#")[0], language) + (service.href.includes("#") ? `#${service.href.split("#")[1]}` : "")} class="btn-primary service-project-link" aria-label={`Zobacz projekt: ${service.project}`}>
-          <span class="service-arrow" aria-hidden="true">
+        <span id={`project-${service.id}`} hidden>{service.project}</span>
+        <span class="btn-primary service-project-link" aria-hidden="true">
+          <span class="service-arrow">
             <img src="/assets/home/arrow-down-left.svg" width="24" height="24" alt="" />
             <img src="/assets/home/arrow-down-left-hover.svg" width="24" height="24" alt="" />
           </span>
-        </a>
-      </div>
+        </span>
+      </a>
     ))}
     <div class="services-stage" data-service-stage></div>
   </div>
@@ -78,71 +73,52 @@ const services: Service[] = [
   .services-heading h2 { font-size: 24px; font-weight: var(--weight-regular); line-height: 1.3; }
   .services-content { position: relative; border-bottom: 1px solid var(--color-border); }
   .services-stage { display: none; }
-  .service { display: grid; grid-template-columns: minmax(0, 1fr) var(--control-height); column-gap: var(--space-4); align-items: start; padding-block: var(--space-5); border-top: 1px solid var(--color-border); }
+  .service { color: var(--color-text); text-decoration: none; display: grid; grid-template-columns: minmax(0, 1fr) var(--control-height); column-gap: var(--space-4); align-items: start; padding-block: var(--space-5); border-top: 1px solid var(--color-border); }
   .service-selector { grid-column: 1; grid-row: 1; min-width: 0; }
-  .service-selector h3 { margin: 0; font-weight: var(--weight-regular); }
-  .service-selector button { display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); align-items: baseline; gap: var(--space-3); width: 100%; min-height: var(--control-height); border: 0; padding: var(--space-3) 0; background: transparent; color: var(--color-text-muted); text-align: left; cursor: pointer; font-family: var(--font-label); font-size: var(--text-body); font-weight: var(--weight-regular); text-transform: uppercase; line-height: 1.5; scroll-margin-top: 96px; transition: color var(--duration-ui) var(--ease-ui); }
-  .service-selector button:disabled { cursor: default; }
-  .service-selector button[aria-expanded="true"] { color: var(--color-text); }
-  .service-selector button:focus-visible { outline: 2px solid var(--color-text); outline-offset: 5px; }
-  .service-number { flex: none; color: var(--color-text-muted); }
-  .service-description { display: none; margin: var(--space-2) 0 var(--space-3) calc(var(--space-6) + var(--space-3)); font-size: var(--text-small); line-height: 1.6; color: var(--color-text-muted); }
-  .service-selector:has([aria-expanded="true"]) .service-description { display: block; }
+  .service:focus-visible { outline: 2px solid var(--color-text); outline-offset: -2px; }
+  .service-selector h3 { display: grid; grid-template-columns: var(--space-6) minmax(0, 1fr); align-items: baseline; gap: var(--space-3); min-height: var(--control-height); margin: 0; padding-block: var(--space-3); font-family: var(--font-label); font-size: var(--text-body); font-weight: var(--weight-regular); text-transform: uppercase; line-height: 1.5; transition: color var(--duration-ui) var(--ease-ui); }
+  .service-number { color: var(--color-text-muted); }
+  .service-description { margin: var(--space-2) 0 var(--space-3) calc(var(--space-6) + var(--space-3)); font-size: var(--text-small); line-height: 1.6; color: var(--color-text-muted); }
   .service-preview { grid-column: 1 / -1; grid-row: 2; min-width: 0; padding-top: var(--space-3); }
   .service-preview[hidden] { display: none; }
   .service-media { display: flex; justify-content: center; align-items: center; width: 100%; aspect-ratio: 4 / 3; background: var(--color-surface); overflow: hidden; }
   .service-media :global(picture) { display: block; width: 100%; height: 100%; }
   .service-media :global(img), .service-media video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .service-media video { object-fit: contain; }
-  .service-project-link { --button-hover-fill: var(--color-text); --button-hover-text: var(--color-background); grid-column: 2; grid-row: 1; width: var(--control-height); height: var(--control-height); padding: 0; box-shadow: none; visibility: hidden; opacity: 0; pointer-events: none; }
-  .service:has([aria-expanded="true"]) .service-project-link { visibility: visible; opacity: 1; pointer-events: auto; }
+  .service-media video { object-fit: contain; pointer-events: none; }
+  .service-project-link { --button-hover-fill: var(--color-text); --button-hover-text: var(--color-background); grid-column: 2; grid-row: 1; width: var(--control-height); height: var(--control-height); padding: 0; box-shadow: none; }
   .service-arrow { display: grid; transition: translate var(--duration-ui) var(--ease-editorial); }
   .service-arrow img { grid-area: 1 / 1; transform: rotate(180deg); transition: opacity var(--duration-ui) var(--ease-ui); }
   .service-arrow img:last-child { opacity: 0; }
-  .service-project-link:focus-visible .service-arrow img:first-child { opacity: 0; }
-  .service-project-link:focus-visible .service-arrow img:last-child { opacity: 1; }
+  .service:focus-visible .service-project-link::before { transform: scaleY(1); }
+  .service:focus-visible .service-arrow img:first-child { opacity: 0; }
+  .service:focus-visible .service-arrow img:last-child { opacity: 1; }
   @media (hover: hover) and (pointer: fine) {
-    .service:hover .service-selector button { color: var(--color-text); }
     .service:hover .service-project-link { color: var(--color-background); }
     .service:hover .service-project-link::before { transform: scaleY(1); }
     .service:hover .service-arrow img:first-child { opacity: 0; }
     .service:hover .service-arrow img:last-child { opacity: 1; }
-    .service-project-link:hover .service-arrow { translate: 2px -2px; }
+    .service:hover .service-arrow { translate: 2px -2px; }
   }
-  .service-details { display: none; }
-  @media (max-width: 63.999rem) {
-    .service { position: relative; overflow-anchor: none; }
-    .service-selector { grid-column: 1 / -1; }
-    .service-selector button { padding-right: calc(var(--control-height) + var(--space-4)); }
-    .service-selector button[data-service-trigger]:enabled:active { scale: 1; }
-    .service-selector button[aria-expanded="false"]::after { content: ""; position: absolute; right: 17px; top: calc(var(--space-5) + 15px); width: 10px; height: 10px; border: solid currentColor; border-width: 0 1px 1px 0; transform: rotate(45deg); }
-    .service-selector:has([aria-expanded="true"]) .service-description { display: none; }
-    .service-details { display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 260ms var(--ease-editorial), visibility 0s 260ms; }
-    .service:has([aria-expanded="true"]) .service-details { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
-    .service-details__inner { min-height: 0; overflow: hidden; }
-    .service-mobile-description { padding: var(--space-2) 0 var(--space-3) calc(var(--space-6) + var(--space-3)); font-size: var(--text-small); color: var(--color-text-muted); }
-    .service-details .service-preview[hidden] { display: block; }
-    .service-project-link { z-index: 1; }
-  }
-  @media (prefers-reduced-motion: reduce) { .service-details { transition: none; } }
   @media (min-width: 64rem) {
     .home-services { margin-top: var(--space-16); }
     .services-heading { margin-bottom: var(--space-10); }
     .services-heading h2 { font-size: 2.5rem; }
     .service { grid-template-columns: 12rem minmax(0, 1fr) var(--control-height); column-gap: var(--space-10); height: 7rem; padding-block: var(--space-4); align-items: center; }
     .service-selector { grid-column: 2; display: flex; flex-direction: column; justify-content: center; height: 5rem; }
-    .service-selector button { min-height: 2rem; padding-block: 0; font-size: 1.25rem; line-height: 1.4; }
-    .service-description, .service-selector:has([aria-expanded="true"]) .service-description { display: block; min-height: 0; max-height: 0; overflow: hidden; margin: 0 0 0 calc(var(--space-6) + var(--space-3)); font-size: var(--text-body); line-height: 1.5; visibility: hidden; opacity: 0; transform: translateY(6px); transition: max-height 240ms var(--ease-editorial), opacity 220ms var(--ease-editorial), transform 240ms var(--ease-editorial), visibility 0s 220ms; }
-    .service-selector:has([aria-expanded="true"]) .service-description { max-height: 3rem; visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
+    .service-selector h3 { color: var(--color-text-muted); min-height: 2rem; padding-block: 0; font-size: 1.25rem; line-height: 1.4; }
+    .service.is-active h3 { color: var(--color-text); }
+    .service-description { display: block; min-height: 0; max-height: 0; overflow: hidden; margin: 0 0 0 calc(var(--space-6) + var(--space-3)); font-size: var(--text-body); line-height: 1.5; visibility: hidden; opacity: 0; transform: translateY(6px); transition: max-height 240ms var(--ease-editorial), opacity 220ms var(--ease-editorial), transform 240ms var(--ease-editorial), visibility 0s 220ms; }
+    .service.is-active .service-description { max-height: 3rem; visibility: visible; opacity: 1; transform: translateY(0); transition-delay: 0s; }
     .services-stage { display: block; position: absolute; z-index: 1; top: 0; left: 0; width: 12rem; height: 6rem; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; transition: transform 340ms var(--ease-editorial), opacity 180ms var(--ease-editorial), visibility 0s 180ms; }
-    .services-stage.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+    .services-stage.is-visible { opacity: 1; visibility: visible; transition-delay: 0s; }
     .services-stage .service-media { height: 100%; aspect-ratio: auto; }
-    .service-preview { position: absolute; inset: 0; padding-top: 0; }
-    .service-project-link { grid-column: 3; visibility: visible; opacity: 1; pointer-events: auto; }
+    .service > .service-preview { display: none; }
+    .services-stage .service-preview { position: absolute; inset: 0; padding-top: 0; }
+    .service-project-link { grid-column: 3; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .service-arrow, .service-arrow img, .services-stage, .service-selector button, .service-description { transition: none; }
-    .service-selector:has([aria-expanded="true"]) .service-description { transform: none; }
+    .service-arrow, .service-arrow img, .services-stage, .service-selector h3, .service-description { transition: none; }
+    .service.is-active .service-description { transform: none; }
   }
 </style>
 
