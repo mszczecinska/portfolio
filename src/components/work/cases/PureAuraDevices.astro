@@ -42,7 +42,7 @@ const devices = [
   .devices__toolbar { display: flex; justify-content: center; }
   .devices__grid-toggle { cursor: pointer; }
   .devices__grid-toggle[aria-pressed="true"] { --button-hover-fill: var(--color-text); --button-hover-text: var(--color-background); background: var(--color-text); color: var(--color-background); }
-  .devices__track { display: flex; align-items: flex-start; min-width: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; overflow-anchor: none; transition: height 340ms var(--ease-editorial); }
+  .devices__track { display: flex; align-items: flex-start; min-width: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; overflow-anchor: none; }
   .devices__track::-webkit-scrollbar { display: none; }
   .devices__slide { display: grid; justify-items: center; flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always; }
   .devices__frame { position: relative; width: min(100%, calc(var(--device-height) * var(--device-ratio))); margin: 0; transition: opacity 260ms var(--ease-ui), transform 340ms var(--ease-editorial); }
@@ -57,6 +57,11 @@ const devices = [
   .devices__dots button { display: grid; place-items: center; width: var(--control-height); height: var(--control-height); cursor: pointer; }
   .devices__dots span { width: var(--space-3); height: var(--space-3); border: var(--border-width) solid var(--color-text-muted); border-radius: 50%; background: var(--color-background); }
   .devices__dots [aria-pressed="true"] span { background: var(--color-text); border-color: var(--color-text); }
+  @media (max-width: 63.999rem) {
+    .devices { --device-height: min(100vw, 28rem, 58svh); }
+    .devices__track { height: var(--device-height); align-items: stretch; }
+    .devices__slide { align-items: center; }
+  }
   @media (min-width: 64rem) {
     .devices__toolbar { grid-area: 1 / 1; align-self: start; justify-self: end; z-index: 1; }
     /* Scale the devices as a composition: laptop first, smaller tablet and phone. */
@@ -87,20 +92,14 @@ const devices = [
       const toggle = this.querySelector<HTMLButtonElement>("[data-grid-toggle]")!;
       const dots = [...this.querySelectorAll<HTMLButtonElement>("[data-device-index]")];
       const slides = [...this.querySelectorAll<HTMLElement>("[data-device-slide]")];
-      const frames = [...this.querySelectorAll<HTMLElement>(".devices__frame")];
       const desktop = matchMedia("(min-width: 64rem)");
       let activeIndex = 0;
       let targetIndex: number | null = null;
       let lastWidth = track.clientWidth;
 
-      const updateHeight = () => {
-        if (desktop.matches) track.style.removeProperty("height");
-        else track.style.height = `${frames[activeIndex].offsetHeight}px`;
-      };
       const updateDots = () => {
         dots.forEach((dot, index) => dot.setAttribute("aria-pressed", String(index === activeIndex)));
         slides.forEach((slide, index) => slide.toggleAttribute("data-active", index === activeIndex));
-        updateHeight();
       };
       const goTo = (index: number, animate = true) => {
         if (desktop.matches) return;
@@ -148,15 +147,12 @@ const devices = [
       }, { signal });
       desktop.addEventListener("change", updateMode, { signal });
       this.observer = new ResizeObserver(() => {
-        // Height transitions must not cancel an in-progress horizontal scroll.
         if (track.clientWidth !== lastWidth) {
           lastWidth = track.clientWidth;
           goTo(activeIndex, false);
         }
-        updateHeight();
       });
       this.observer.observe(track);
-      frames.forEach(frame => this.observer!.observe(frame));
       this.preload = new IntersectionObserver(entries => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         this.querySelectorAll<HTMLImageElement>("img").forEach(image => image.loading = "eager");

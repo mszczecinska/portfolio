@@ -20,7 +20,7 @@ export const projects: Project[] = [
     card: {
       title: "Akademia",
       badges: "UX/UI / E-COMMERCE / EDUTECH",
-      description: "Od marki edukacyjnej do sklepu z e-bookami. Projekt UX/UI obejmujący pełną ścieżkę zakupową na desktopie i mobile.",
+      description: "Zaprojektowałam zakup e-booka i bibliotekę, w której uczeń znajdzie go po płatności.",
     },
     title: "Akademia - e-commerce dla e-booków",
     description:
@@ -35,11 +35,11 @@ export const projects: Project[] = [
     card: {
       title: "Miropoix",
       badges: "UI / DEVELOPMENT / SAAS",
-      description: "Nowa strona aplikacji dla zespołów kuchennych. Redesign landing page, motion i wdrożenie przy wsparciu narzędzi AI.",
+      description: "Nowa strona aplikacji dla zespołów kuchennych. Projekt UI, animacje i frontend, który klient wdrożył na swojej stronie.",
     },
     title: "Miropoix - landing page aplikacji SaaS",
     description:
-      "Redesign SaaS dla zespołów kuchennych: nowa warstwa UI, animacje, landing page i wdrożona strona.",
+      "Nowa strona produktu SaaS dla zespołów kuchennych. Zaprojektowałam interfejs i zbudowałam frontend, który klient wdrożył.",
     links: { live: "https://miropoix.com/en/" },
     tags: ["UI Design", "Development", "Web", "Motion Design"],
   },
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     card: {
       title: "ReadySet",
       badges: "UX/UI / MOBILE APP / TRAVEL",
-      description: "Od rozproszonych pomysłów do wspólnego planu wyjazdu. Koncepcja aplikacji obejmująca research, UX/UI i prototyp.",
+      description: "Jak odróżnić pomysł na wyjazd od podjętej decyzji? W prototypie oddzieliłam propozycje grupy od ustalonego harmonogramu.",
     },
     title: "ReadySet - aplikacja do planowania wyjazdów",
     description:
@@ -75,7 +75,7 @@ export const projects: Project[] = [
     card: {
       title: "Mova",
       badges: "UX/UI / WEB & MOBILE / EDUTECH",
-      description: "Czytelna ścieżka nauki języków. Projekt mobile i web ze strukturą lekcji, informacją o postępie i skalowalnym UI Kitem.",
+      description: "Na telefonie można szybko powtórzyć słówka, a na komputerze usiąść do dłuższej lekcji. W Mova zaprojektowałam oba widoki i sposób, w jaki pokazują postęp w kursie.",
     },
     title: "Mova - aplikacja do nauki języków",
     description:

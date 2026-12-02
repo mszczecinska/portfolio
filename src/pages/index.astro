@@ -38,7 +38,7 @@ const featuredProjects = featuredCards.map(project => ({
             decoding="async"
           />
         </div>
-        <p>Projektuję strony i aplikacje, łącząc potrzeby użytkowników z dopracowanym UI. Wybrane projekty rozwijam od koncepcji po wdrożenie, korzystając z narzędzi AI.</p>
+        <p>Projektuję strony i aplikacje. Lubię dopracowywać szczegóły interfejsu i sprawdzać, jak działają w praktyce. Część stron też samodzielnie koduję przy wsparciu AI.</p>
         <div class="home-hero__actions">
           <a href={workHref} class="btn-primary home-primary-button">Zobacz moje prace <span class="home-primary-arrow" aria-hidden="true"><img class="home-button-arrow" src="/assets/home/arrow-down-left.svg" width="24" height="24" alt="" /><img class="home-button-arrow home-primary-arrow--hover" src="/assets/home/arrow-down-left-hover.svg" width="24" height="24" alt="" /></span></a>
           <a href={languagePath(aboutPath, language)} class="btn-secondary">O mnie <img class="home-button-arrow" src="/assets/home/arrow-down-left.svg" width="24" height="24" alt="" /></a>
@@ -82,7 +82,7 @@ const featuredProjects = featuredCards.map(project => ({
 
     <section class="home-contact page-container" aria-labelledby="home-contact-title">
       <div class="home-contact__content">
-        <h2 id="home-contact-title">Masz projekt do zaprojektowania albo szukasz projektantki do zespołu?</h2>
+        <h2 id="home-contact-title">Masz pomysł na projekt lub szukasz projektantki do zespołu?</h2>
         <a href={contactMailto} class="btn-primary home-primary-button">Porozmawiajmy <span class="home-primary-arrow" aria-hidden="true"><img class="home-button-arrow" src="/assets/home/arrow-down-left.svg" width="24" height="24" alt="" /><img class="home-button-arrow home-primary-arrow--hover" src="/assets/home/arrow-down-left-hover.svg" width="24" height="24" alt="" /></span></a>
       </div>
     </section>
@@ -127,7 +127,7 @@ const featuredProjects = featuredCards.map(project => ({
   .home-project__media :global(picture) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
   .home-project__media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .home-project__description { font-size: var(--text-small); line-height: 1.5625rem; }
-  .home-featured__more { display: none; }
+  .home-featured__more { display: flex; justify-content: center; margin-top: var(--space-10); }
   .home-contact { margin-top: var(--space-10); }
   .home-contact__content { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-5); }
   .home-contact h2 { width: 100%; font-size: 24px; line-height: 1.3; font-weight: var(--weight-regular); }
@@ -171,7 +171,6 @@ const featuredProjects = featuredCards.map(project => ({
     .home-project__arrow { align-self: center; }
     .home-project__media { grid-column: 1; grid-row: 1 / 3; min-height: 24.25rem; }
     .home-project__description { grid-column: 2; align-self: end; font-size: var(--text-body); }
-    .home-featured__more { display: flex; justify-content: center; margin-top: var(--space-10); }
     .home-contact { margin-top: var(--space-30); }
     .home-contact__content { max-width: 43.75rem; margin-left: auto; align-items: flex-start; gap: var(--space-8); }
     .home-contact h2 { font-size: 2.5rem; }

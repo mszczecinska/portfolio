@@ -16,6 +16,7 @@ const { id, title, label, contained = true, subtitle, layout = "editorial", medi
 ---
 
 <section
+  id={id}
   class:list={["case-section", `case-section--${layout}`, { "page-container": contained, "case-section--media-left": mediaSide === "left", "case-section--center": align === "center", "case-section--wide-media": mediaWidth === "wide" }]}
   aria-labelledby={title ? `${id}-title` : undefined}
   aria-label={title ? undefined : label}
@@ -35,6 +36,7 @@ const { id, title, label, contained = true, subtitle, layout = "editorial", medi
 </section>
 
 <style>
+  .case-section:target { scroll-margin-top: 6rem; }
   .case-section, .case-section__copy {
     display: flex;
     flex-direction: column;

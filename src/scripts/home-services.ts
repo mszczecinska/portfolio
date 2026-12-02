@@ -1,4 +1,5 @@
 import { shouldAnimate } from "./motion";
+import { trackVideoPause } from "./video-pause";
 
 export function setupHomeServices() {
   const root = document.querySelector<HTMLElement>("[data-home-services]");
@@ -16,12 +17,12 @@ export function setupHomeServices() {
   const { signal } = listeners;
   const players = [...root.querySelectorAll<HTMLVideoElement>("video")].map(video => ({
     video,
+    pauseState: trackVideoPause(video, signal),
     index: panels.indexOf(video.closest<HTMLElement>("[data-service-preview]")!),
   }));
   let selected = -1;
   let nearby = false;
   let contentAnimations: Animation[] = [];
-  const rowAnimations = new Map<HTMLElement, Animation>();
 
   const loadVideo = (video: HTMLVideoElement) => {
     if (video.dataset.loaded) return;
@@ -33,12 +34,13 @@ export function setupHomeServices() {
   };
   const videoIsVisible = (index: number) => nearby && !document.hidden && selected === index;
   const updatePlayback = () => {
-    players.forEach(({ video, index }) => {
-      if (!videoIsVisible(index)) { video.pause(); return; }
+    players.forEach(({ video, index, pauseState }) => {
+      if (!videoIsVisible(index)) { pauseState.pauseAutomatically(); return; }
       loadVideo(video);
-      if (reducedMotion.matches) { video.pause(); return; }
+      if (reducedMotion.matches) { pauseState.pauseAutomatically(); return; }
+      if (pauseState.userPaused) return;
       void video.play().then(() => {
-        if (signal.aborted || !videoIsVisible(index) || reducedMotion.matches) video.pause();
+        if (signal.aborted || !videoIsVisible(index) || reducedMotion.matches) pauseState.pauseAutomatically();
       }).catch(() => { /* Native controls remain available when autoplay is blocked. */ });
     });
   };
@@ -50,20 +52,24 @@ export function setupHomeServices() {
     const bounded = Math.max(0, Math.min(top, content.offsetHeight - stage.offsetHeight));
     stage.style.transform = `translateY(${bounded}px)`;
   };
+  const setExpanded = (index: number, expanded: boolean) => {
+    buttons[index].setAttribute("aria-expanded", String(expanded));
+    panels[index].hidden = !expanded;
+    panels[index].inert = !expanded;
+    panels[index].setAttribute("aria-hidden", String(!expanded));
+  };
+  const toggleMobile = (index: number) => {
+    const opening = buttons[index].getAttribute("aria-expanded") !== "true";
+    setExpanded(index, opening);
+    if (opening) selected = index;
+    else if (selected === index) selected = -1;
+    updatePlayback();
+  };
   const select = (index: number, animate: boolean) => {
     const previous = selected;
-    const previousHeights = rows.map(row => row.getBoundingClientRect().height);
-    rowAnimations.forEach(animation => animation.cancel());
-    rowAnimations.clear();
-    rows.forEach(row => { row.style.overflow = ""; });
     contentAnimations.forEach(animation => animation.cancel());
     contentAnimations = [];
-    buttons.forEach((button, i) => button.setAttribute("aria-expanded", String(i === index)));
-    panels.forEach((panel, i) => {
-      panel.hidden = i !== index;
-      panel.inert = i !== index;
-      panel.setAttribute("aria-hidden", String(i !== index));
-    });
+    buttons.forEach((_, i) => setExpanded(i, i === index));
     selected = index;
     if (desktop.matches) {
       positionStage(index, animate);
@@ -79,24 +85,8 @@ export function setupHomeServices() {
           if (selected !== previous) outgoing.hidden = true;
         };
       }
-    } else if (animate) {
-      // Mobile is an accordion; desktop rows keep exactly the same height.
-      rows.forEach((row, i) => {
-        const height = row.getBoundingClientRect().height;
-        if (Math.abs(previousHeights[i] - height) < 1) return;
-        row.style.overflow = "clip";
-        const transition = row.animate([{ height: `${previousHeights[i]}px` }, { height: `${height}px` }], {
-          duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-        });
-        rowAnimations.set(row, transition);
-        transition.onfinish = () => {
-          if (rowAnimations.get(row) !== transition) return;
-          row.style.overflow = "";
-          rowAnimations.delete(row);
-        };
-      });
     }
-    if (index >= 0 && animate) {
+    if (desktop.matches && index >= 0 && animate) {
       contentAnimations.push(panels[index].animate(
         [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "translateY(0)" }],
         { duration: 280, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
@@ -108,7 +98,7 @@ export function setupHomeServices() {
     select(-1, false);
     panels.forEach((panel, i) => {
       if (desktop.matches) stage.append(panel);
-      else rows[i].insertBefore(panel, rows[i].querySelector(".service-project-link"));
+      else rows[i].querySelector(".service-details__inner")!.append(panel);
     });
   };
   buttons.forEach((button, index) => {
@@ -121,12 +111,12 @@ export function setupHomeServices() {
       if (desktop.matches && selected !== index) select(index, false);
     }, { signal });
     button.addEventListener("click", () => {
-      if (selected === index && desktop.matches) return;
-      select(selected === index ? -1 : index, shouldAnimate());
+      if (!desktop.matches) toggleMobile(index);
+      else if (selected !== index) select(index, shouldAnimate());
     }, { signal });
     rows[index].addEventListener("click", event => {
       if (desktop.matches || (event.target as Element).closest("a, button, video, [data-service-preview]")) return;
-      select(selected === index ? -1 : index, shouldAnimate());
+      toggleMobile(index);
     }, { signal });
     button.addEventListener("keydown", event => {
       const targets: Record<string, number> = { ArrowDown: (index + 1) % buttons.length, ArrowUp: (index - 1 + buttons.length) % buttons.length, Home: 0, End: buttons.length - 1 };
@@ -162,7 +152,6 @@ export function setupHomeServices() {
     listeners.abort();
     observer.disconnect();
     contentAnimations.forEach(animation => animation.cancel());
-    rowAnimations.forEach(animation => animation.cancel());
     players.forEach(({ video }) => video.pause());
   }, { once: true });
 }

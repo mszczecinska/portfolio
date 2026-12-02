@@ -57,13 +57,10 @@ const screens = [
   ...screen,
   decisions: decisionPairs.flatMap((pair, index) => {
     const decision = pair[screen.version];
-    const number = screen.version === "before" && index === 3 ? 1 : index + 1;
     return decision ? [{
       ...decision,
       key: `${screen.version}-${index + 1}`,
       pair: String(index + 1),
-      number: String(number).padStart(2, "0"),
-      label: `${number}. ${decision.title}`,
     }] : [];
   }),
 }));
@@ -90,7 +87,7 @@ const screens = [
               <div class="comparison__annotation" style={`--pin-x: ${decision.x}%; --pin-y: ${decision.y}%; --line-start: ${Math.min(decision.x, decision.targetX)}%; --line-width: ${Math.abs(decision.x - decision.targetX)}%; --target-x: ${decision.targetX}%; --pin-delay: ${index * 30}ms;`}>
                 <span class="comparison__connector" aria-hidden="true"></span>
                 <span class="comparison__target" aria-hidden="true"></span>
-                <button class="btn-primary comparison__pin" type="button" data-pin={decision.key} data-pair={decision.pair} aria-label={decision.label} aria-expanded="false" aria-controls={`miropoix-decision-${decision.key}`}>
+                <button class="btn-primary comparison__pin" type="button" data-pin={decision.key} data-pair={decision.pair} aria-label={decision.title} aria-expanded="false" aria-controls={`miropoix-decision-${decision.key}`}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
                 </button>
               </div>
@@ -103,10 +100,7 @@ const screens = [
     <div class="comparison__notes">
       {screens.flatMap(screen => screen.decisions.map(decision => (
         <section class:list={["comparison__note", `comparison__note--${decision.side}`]} style={`--note-y: ${decision.y}%;`} id={`miropoix-decision-${decision.key}`} data-note={decision.key} role="region" aria-labelledby={`miropoix-decision-title-${decision.key}`} tabindex="-1" hidden>
-          <div class="comparison__note-heading">
-            <span class="type-label comparison__number" aria-hidden="true">{decision.number}</span>
-            <h3 id={`miropoix-decision-title-${decision.key}`}>{decision.title}</h3>
-          </div>
+          <h3 id={`miropoix-decision-title-${decision.key}`}>{decision.title}</h3>
           <p id={`miropoix-decision-description-${decision.key}`}>{decision.description}</p>
         </section>
       )))}
@@ -142,9 +136,7 @@ const screens = [
   .comparison__pin[aria-expanded="true"] svg { rotate: 45deg; }
   .comparison__notes { width: min(100%, 22.5rem); margin-inline: auto; }
   .comparison__note { --note-enter-x: 0px; --note-enter-y: 4px; margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-text); background: var(--color-background); scroll-margin-block: var(--space-10); }
-  .comparison__note-heading { display: flex; gap: var(--space-3); align-items: baseline; margin-bottom: var(--space-3); }
-  .comparison__number { color: var(--color-text-muted); }
-  .comparison__note h3 { margin: 0; font-size: var(--text-body); line-height: var(--leading-heading); font-weight: var(--weight-regular); text-wrap: balance; }
+  .comparison__note h3 { margin: 0 0 var(--space-3); font-size: var(--text-body); line-height: var(--leading-heading); font-weight: var(--weight-regular); text-wrap: balance; }
   .comparison__note p { margin: 0; color: var(--color-text-muted); font-size: var(--text-small); line-height: var(--leading-body); text-wrap: pretty; }
   @media (max-width: 47.999rem) {
     .comparison { gap: var(--space-4); padding-block: var(--space-4); }
