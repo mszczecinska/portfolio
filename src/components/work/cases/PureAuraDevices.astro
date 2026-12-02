@@ -104,9 +104,10 @@ const devices = [
       const goTo = (index: number, animate = true) => {
         if (desktop.matches) return;
         activeIndex = Math.max(0, Math.min(dots.length - 1, index));
-        const smooth = animate && shouldAnimate();
+        const left = activeIndex * track.clientWidth;
+        const smooth = animate && shouldAnimate() && Math.abs(track.scrollLeft - left) > 1;
         targetIndex = smooth ? activeIndex : null;
-        track.scrollTo({ left: activeIndex * track.clientWidth, behavior: smooth ? "smooth" : "instant" });
+        track.scrollTo({ left, behavior: smooth ? "smooth" : "instant" });
         updateDots();
       };
       const updateMode = () => {
@@ -124,19 +125,23 @@ const devices = [
         toggle.textContent = uiText(visible ? "Ukryj siatkę" : "Pokaż siatkę");
       }, { signal });
       dots.forEach((dot, index) => dot.addEventListener("click", () => goTo(index), { signal }));
+      const syncFromScroll = () => {
+        if (desktop.matches) return;
+        targetIndex = null;
+        activeIndex = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / Math.max(track.clientWidth, 1))));
+        updateDots();
+      };
       track.addEventListener("scroll", () => {
         if (desktop.matches || this.scrollFrame) return;
         this.scrollFrame = requestAnimationFrame(() => {
           this.scrollFrame = 0;
-          if (targetIndex !== null) {
-            if (Math.abs(track.scrollLeft - targetIndex * track.clientWidth) > 1) return;
-            targetIndex = null;
-          }
-          activeIndex = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / Math.max(track.clientWidth, 1))));
-          updateDots();
+          if (targetIndex !== null && Math.abs(track.scrollLeft - targetIndex * track.clientWidth) > 1) return;
+          syncFromScroll();
         });
       }, { passive: true, signal });
-      track.addEventListener("pointerdown", () => targetIndex = null, { passive: true, signal });
+      track.addEventListener("scrollend", syncFromScroll, { signal });
+      track.addEventListener("pointerdown", syncFromScroll, { passive: true, signal });
+      track.addEventListener("wheel", syncFromScroll, { passive: true, signal });
       track.addEventListener("keydown", event => {
         if (desktop.matches) return;
         const offsets: Record<string, number> = { ArrowRight: activeIndex + 1, ArrowLeft: activeIndex - 1, Home: 0, End: dots.length - 1 };

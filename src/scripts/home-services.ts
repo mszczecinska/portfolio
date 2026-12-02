@@ -18,10 +18,11 @@ export function setupHomeServices() {
   const players = [...root.querySelectorAll<HTMLVideoElement>("video")].map(video => ({
     video,
     pauseState: trackVideoPause(video, signal),
-    index: panels.indexOf(video.closest<HTMLElement>("[data-service-preview]")!),
+    panel: video.closest<HTMLElement>("[data-service-preview]")!,
+    active: false,
   }));
   let selected = -1;
-  let nearby = false;
+  const visibleVideos = new Set<Element>();
   let contentAnimations: Animation[] = [];
 
   const loadVideo = (video: HTMLVideoElement) => {
@@ -32,15 +33,18 @@ export function setupHomeServices() {
     video.dataset.loaded = "true";
     video.load();
   };
-  const videoIsVisible = (index: number) => nearby && !document.hidden && selected === index;
-  const updatePlayback = () => {
-    players.forEach(({ video, index, pauseState }) => {
-      if (!videoIsVisible(index)) { pauseState.pauseAutomatically(); return; }
+  const updatePlayback = (motionChanged = false) => {
+    players.forEach(player => {
+      const { video, panel, pauseState } = player;
+      const active = !document.hidden && !panel.inert && visibleVideos.has(video);
+      if (active === player.active && !motionChanged) return;
+      player.active = active;
+      if (!active) { pauseState.pauseAutomatically(); return; }
       loadVideo(video);
       if (reducedMotion.matches) { pauseState.pauseAutomatically(); return; }
       if (pauseState.userPaused) return;
       void video.play().then(() => {
-        if (signal.aborted || !videoIsVisible(index) || reducedMotion.matches) pauseState.pauseAutomatically();
+        if (signal.aborted || !player.active || reducedMotion.matches) pauseState.pauseAutomatically();
       }).catch(() => { /* Native controls remain available when autoplay is blocked. */ });
     });
   };
@@ -61,8 +65,6 @@ export function setupHomeServices() {
   const toggleMobile = (index: number) => {
     const opening = buttons[index].getAttribute("aria-expanded") !== "true";
     setExpanded(index, opening);
-    if (opening) selected = index;
-    else if (selected === index) selected = -1;
     updatePlayback();
   };
   const select = (index: number, animate: boolean) => {
@@ -137,16 +139,19 @@ export function setupHomeServices() {
     if (desktop.matches && selected >= 0) positionStage(selected, false);
   }, { signal });
   desktop.addEventListener("change", syncLayout, { signal });
-  document.addEventListener("visibilitychange", updatePlayback, { signal });
+  document.addEventListener("visibilitychange", () => updatePlayback(), { signal });
   reducedMotion.addEventListener("change", () => {
-    if (reducedMotion.matches) select(selected, false);
-    updatePlayback();
+    if (desktop.matches && reducedMotion.matches) select(selected, false);
+    updatePlayback(true);
   }, { signal });
-  const observer = new IntersectionObserver(([entry]) => {
-    nearby = entry.isIntersecting;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.1) visibleVideos.add(entry.target);
+      else visibleVideos.delete(entry.target);
+    }
     updatePlayback();
   }, { threshold: 0.1 });
-  observer.observe(root);
+  players.forEach(({ video }) => observer.observe(video));
   syncLayout();
   document.addEventListener("astro:before-swap", () => {
     listeners.abort();
