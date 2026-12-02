@@ -16,14 +16,14 @@ const screenSizes = "(min-width: 1024px) 322.5px, 207px";
 ---
 
 <CaseStudySection id="context" title="Punkt wyjścia">
-  <p>Miropoix miało już aplikację i stronę internetową. Moim zadaniem było zaprojektowanie nowej strony na podstawie dostarczonego wireframe’u i tekstów oraz jej wdrożenie.</p>
+  <p>Miropoix miało już aplikację i stronę internetową. Na podstawie dostarczonej makiety i tekstów zaprojektowałam nową stronę, a jej frontend zbudowałam przy wsparciu AI.</p>
   <p>Dodatkowo odświeżyłam wybrane ekrany aplikacji potrzebne do pokazania produktu na stronie. Zakres tych zmian dotyczył materiałów prezentacyjnych, a nie przebudowy całej aplikacji.</p>
   <MiropoixComparison slot="visuals" />
 </CaseStudySection>
 
 <CaseStudySection id="process" title="Proces" layout="centered">
   <p>Pracę rozpoczęłam od zapoznania się z działaniem produktu i uporządkowania jego prezentacji na podstawie otrzymanych materiałów. Następnie opracowałam kierunek wizualny strony oraz ekrany aplikacji ilustrujące najważniejsze działania.</p>
-  <p>Na tej podstawie przygotowałam animacje produktowe i przeszłam do wdrożenia strony. Połączenie projektowania z implementacją pozwoliło mi dopracowywać również zachowanie elementów i sposób prezentowania treści w przeglądarce.</p>
+  <p>Przygotowałam animacje produktowe i zakodowałam stronę. W przeglądarce dopracowałam zachowanie elementów i sposób prezentowania treści.</p>
   <CaseStudyGallery slot="visuals" items={[
     { src: "/assets/case-studies/miropoix/miropoix-animation-2.mp4", label: "Zamówienie według dostawcy - animacja", kind: "video", ratio: "1920 / 1362" },
     { src: "/assets/case-studies/miropoix/miropoix-animation-1.mp4", label: "Dodawanie produktów - animacja", kind: "video", ratio: "1920 / 1362" },
@@ -49,11 +49,11 @@ const screenSizes = "(min-width: 1024px) 322.5px, 207px";
 </CaseStudySection>
 
 <CaseStudySection id="implementation" title="Wdrożenie">
-  <p>Stronę wdrożyłam przy wsparciu narzędzi AI, wykorzystując React, Vite i Tailwind CSS. Narzędzia pomagały mi w przekładaniu projektu na kod, a po mojej stronie pozostawały decyzje wizualne, weryfikacja efektu i dopracowanie implementacji.</p>
+  <p>Frontend zbudowałam w React, korzystając z Vite i Tailwind CSS. Narzędzia AI wspierały mnie w pisaniu kodu. Odpowiadałam za decyzje wizualne i sprawdzenie interfejsu w przeglądarce. Gotową stronę wdrożył klient.</p>
   <CaseStudyMedia slot="visuals" src={website} label="Miropoix - wdrożona strona internetowa" ratio={`${website.width} / ${website.height}`} />
 </CaseStudySection>
 
 <CaseStudySection id="results" title="Rezultat i wnioski">
-  <p>Powstała działająca strona, która łączy nową warstwę wizualną z prezentacją interfejsu i animacjami produktowymi. Mój zakres objął cały etap od projektu wizualnego po wdrożenie strony.</p>
-  <p>Projekt był okazją do połączenia UI, motion i pracy z kodem wspieranej przez AI. Ważnym doświadczeniem było dopracowywanie projektu bezpośrednio w przeglądarce, gdzie mogłam ocenić nie tylko statyczny układ, ale też responsywność i zachowanie animacji.</p>
+  <p>Na opublikowanej stronie zespoły kuchenne mogły zobaczyć, jak w Miropoix zgłasza się zapotrzebowanie na produkty i grupuje zamówienia według dostawców.</p>
+  <p>Projekt był okazją do połączenia UI, motion i pracy z kodem wspieranej przez AI. W ramach projektu wdrażaliśmy też pomiar zdarzeń według konfiguracji przygotowanej przez analityka. Po wdrożeniu sprawdziłam, czy tagi w Google Tag Managerze uruchamiają się zgodnie z założeniami i czy zdarzenia trafiają do GA4. Ważnym doświadczeniem było dopracowywanie projektu bezpośrednio w przeglądarce, gdzie mogłam ocenić nie tylko statyczny układ, ale też responsywność i zachowanie animacji.</p>
 </CaseStudySection>

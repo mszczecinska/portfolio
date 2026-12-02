@@ -1,4 +1,5 @@
 import { uiText } from "../i18n/ui";
+import { trackVideoPause } from "./video-pause";
 // Native autoplay and controls handle the initial HTML. This controller restores
 // playback after ClientRouter swaps, pauses distant videos, and offers a visible
 // manual fallback when a browser blocks automatic playback.
@@ -8,16 +9,17 @@ export function startAutoplayVideos(root = document) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const listeners = new AbortController();
   const { signal } = listeners;
+  const pauses = new Map(videos.map(video => [video, trackVideoPause(video, signal)]));
   let disposed = false;
 
   const play = async (video, manual = false) => {
-    if (disposed || (!manual && (document.hidden || reducedMotion.matches))) return;
+    if (disposed || (!manual && (document.hidden || reducedMotion.matches || pauses.get(video).userPaused))) return;
     video.muted = true;
     // DOMParser-created videos may need an explicit load after a page swap.
     if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) video.load();
     try {
       await video.play();
-      if (disposed || document.hidden) video.pause();
+      if (disposed || document.hidden) pauses.get(video).pauseAutomatically();
     } catch {
       // Controls and the explicit play button remain available for another try.
       video.controls = true;
@@ -25,7 +27,7 @@ export function startAutoplayVideos(root = document) {
   };
   const updatePlayback = () => {
     for (const video of nearby) {
-      if (document.hidden || reducedMotion.matches) video.pause();
+      if (document.hidden || reducedMotion.matches) pauses.get(video).pauseAutomatically();
       else void play(video);
     }
   };
@@ -61,7 +63,7 @@ export function startAutoplayVideos(root = document) {
     button?.addEventListener("click", () => void play(video, true), { signal });
     if (reducedMotion.matches) {
       video.autoplay = false;
-      video.pause();
+      pauses.get(video).pauseAutomatically();
     }
     updateButton();
     // A source can fail before this module initializes on a full reload.
@@ -75,7 +77,7 @@ export function startAutoplayVideos(root = document) {
         void play(video);
       } else {
         nearby.delete(video);
-        video.pause();
+        pauses.get(video).pauseAutomatically();
       }
     }
   }, { rootMargin: "300px 0px" }) : null;

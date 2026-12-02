@@ -9,3 +9,5 @@ Sekcje: portret i bio, jedenaście narzędzi, „Jak pracuję”, rekomendacje, 
 Zamiast lorem ipsum wykorzystano oryginalne rekomendacje Kamila, Andrzeja, Martyny i Natalii. Tekst opinii może zwiększać wysokość sekcji. Nie poprawiano treści cytatów. Poprawiono literówki w etykietach makiety („LinkedIn”, „Jak pracuję”).
 
 Portret i nowe ikony pobrano lokalnie z Figmy do `public/assets/about`. Ikony identyczne z obecnymi wykorzystują `public/icons`. ChatGPT i Vercel mają osobne pliki SVG dla dwóch rozmiarów z makiety. Kadrowanie Codex odwzorowuje projekt. CTA używa istniejących lokalnych ikon i stanów hover/focus ze strony głównej.
+
+„Jak pracuję”, rekomendacje i kontakt korzystają ze wspólnej animacji wejścia podczas przewijania: subtelne pojawienie z przesunięciem w górę, odtwarzane raz. Animacje respektują ograniczenie ruchu oraz obsługę klawiaturą; skupienie na oczekującym elemencie natychmiast go odsłania.

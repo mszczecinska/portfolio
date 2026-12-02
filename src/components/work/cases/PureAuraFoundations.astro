@@ -1,0 +1,174 @@
+---
+const ramp = [
+  { step: 100, hex: "#D6E3EF" }, { step: 200, hex: "#A5C4E3" },
+  { step: 300, hex: "#76A2CE" }, { step: 400, hex: "#4478AB" },
+  { step: 500, hex: "#265380" }, { step: 600, hex: "#1A436C" },
+  { step: 700, hex: "#113457" }, { step: 800, hex: "#08233D" },
+  { step: 900, hex: "#041220" },
+];
+const specimens = [
+  { token: "H1", value: 72, text: "Światło" },
+  { token: "H2", value: 56, text: "na co dzień" },
+  { token: "B1", value: 18, text: "Ręcznie tworzone świece sojowe." },
+];
+---
+
+<pureaura-foundations class="foundations" role="region" aria-label="PureAura - przykłady fundamentów systemu">
+  <section class="foundations__example" aria-labelledby="pureaura-type-title">
+    <div class="foundations__heading">
+      <h3 id="pureaura-type-title">Jedna hierarchia, trzy skale</h3>
+      <div class="foundations__controls" data-foundation-controls role="group" aria-label="Skala typografii" hidden>
+        <button class="btn-primary foundations__control" type="button" data-type-scale="mobile" aria-pressed="false" aria-controls="pureaura-type-specimen">Mobile</button>
+        <button class="btn-primary foundations__control" type="button" data-type-scale="tablet" aria-pressed="false" aria-controls="pureaura-type-specimen">Tablet</button>
+        <button class="btn-primary foundations__control" type="button" data-type-scale="desktop" aria-pressed="true" aria-controls="pureaura-type-specimen">Desktop</button>
+      </div>
+    </div>
+    <div class="foundations__specimen" id="pureaura-type-specimen">
+      {specimens.map(item => <div class="foundations__type-row">
+        <div class="foundations__token"><span>#{item.token}</span><span data-type-value={item.token}>{item.value} px</span></div>
+        <div class:list={["foundations__sample", `foundations__sample--${item.token}`]}>{item.text}</div>
+      </div>)}
+    </div>
+  </section>
+
+  <section class="foundations__example" aria-labelledby="pureaura-colors-title">
+    <div class="foundations__heading">
+      <h3 id="pureaura-colors-title">Wartość bazowa i jej alias</h3>
+      <div class="foundations__controls" data-foundation-controls role="group" aria-label="Tryb kolorystyczny" hidden>
+        <button class="btn-primary foundations__control" type="button" data-color-mode="light" aria-pressed="true" aria-controls="pureaura-color-mappings">Light</button>
+        <button class="btn-primary foundations__control" type="button" data-color-mode="dark" aria-pressed="false" aria-controls="pureaura-color-mappings">Dark</button>
+      </div>
+    </div>
+    <div class="foundations__colors">
+      <div class="foundations__ramp" aria-label="Skala metalic blue od 100 do 900">
+        {ramp.map(color => <div class="foundations__ramp-item"><span class="foundations__ramp-swatch" style={`--swatch: ${color.hex};`} aria-hidden="true"></span><span>{color.step}</span></div>)}
+      </div>
+      <div class="foundations__mapping-heading"><span>Alias</span><span>Core / <span data-mode-name>light mode</span></span></div>
+      <div id="pureaura-color-mappings">
+        {[100, 500, 900].map(step => <div class="foundations__mapping">
+          <code>brand_blue_{step}</code>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+          <div class="foundations__core"><span class="foundations__swatch" data-core-swatch={step} style={`--swatch: ${ramp.find(color => color.step === step)!.hex};`} aria-hidden="true"></span><code data-core-token={step}>metalic_blue_{step}</code></div>
+        </div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="foundations__example" aria-labelledby="pureaura-radius-title">
+    <div class="foundations__heading"><h3 id="pureaura-radius-title">Wspólna skala zaokrągleń</h3></div>
+    <div class="foundations__radii" aria-label="Przykłady promieni zaokrąglenia">
+      {[0, 4, 8, 16, 555].map(radius => <div class="foundations__radius"><span class="foundations__radius-shape" style={`--sample-radius: ${radius / 16}rem;`} aria-hidden="true"></span><code>{radius} px</code></div>)}
+    </div>
+  </section>
+  <p class="sr-only" role="status" data-foundations-status></p>
+</pureaura-foundations>
+
+<!-- Keep the font face out of the shared CSS collected by the dynamic page route. -->
+<style is:inline>
+  @font-face {
+    font-family: "PureAura Playfair";
+    src: url("/fonts/pureaura/PlayfairDisplay-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+</style>
+
+<style>
+  .foundations { --ap-paper: #fffcfc; --ap-blue: #265380; --ap-rule: #dedbd9; display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; }
+  .foundations [hidden] { display: none !important; }
+  .foundations__example { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+  .foundations__heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-4); }
+  .foundations__heading h3 { margin: 0; font-size: var(--text-subheading); font-weight: var(--weight-regular); line-height: var(--leading-heading); }
+  .foundations__controls { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .foundations__control { cursor: pointer; }
+  .foundations__control[aria-pressed="true"] { --button-hover-fill: var(--color-text); --button-hover-text: var(--color-background); background: var(--color-text); color: var(--color-background); }
+  .foundations__specimen { --ap-H1: 4.5rem; --ap-H2: 3.5rem; --ap-B1: 1.125rem; padding: var(--space-4) var(--space-5) var(--space-5); background: var(--ap-paper); color: var(--ap-blue); }
+  .foundations__type-row { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: var(--space-3); padding-block: var(--space-5); border-bottom: var(--border-width) solid var(--ap-rule); }
+  .foundations__token { display: flex; gap: var(--space-3); color: var(--color-text-muted); font-family: var(--font-label); font-size: var(--text-label); font-variant-numeric: tabular-nums; }
+  .foundations__token span:first-child { color: var(--ap-blue); }
+  .foundations__sample { min-width: 0; font-family: "PureAura Playfair", Georgia, serif; font-weight: 400; line-height: 1.2; transition: font-size 350ms var(--ease-editorial); }
+  .foundations__sample--H1 { font-size: var(--ap-H1); }
+  .foundations__sample--H2 { font-size: var(--ap-H2); }
+  .foundations__sample--B1 { font-size: var(--ap-B1); }
+  .foundations__colors { padding: var(--space-5); background: var(--ap-paper); }
+  .foundations__ramp { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--space-1); padding-bottom: var(--space-8); }
+  .foundations__ramp-item { display: flex; flex-direction: column; align-items: stretch; gap: var(--space-2); min-width: 0; text-align: center; color: var(--color-text-muted); font-family: var(--font-label); font-size: .6875rem; }
+  .foundations__ramp-swatch { height: var(--space-16); background: var(--swatch); }
+  .foundations__mapping-heading { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); padding-bottom: var(--space-3); border-bottom: var(--border-width) solid var(--ap-rule); color: var(--color-text-muted); font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; }
+  .foundations__mapping { display: grid; grid-template-columns: minmax(0, 1fr) 1rem minmax(0, 1.15fr); align-items: center; gap: var(--space-2); min-height: 4rem; padding-block: var(--space-3); border-bottom: var(--border-width) solid var(--ap-rule); }
+  .foundations__mapping:last-child { border: 0; }
+  .foundations code { font-family: var(--font-label); font-size: .6875rem; overflow-wrap: anywhere; }
+  .foundations__mapping svg { width: 1rem; height: 1rem; color: var(--color-text-muted); }
+  .foundations__core { display: flex; gap: var(--space-2); align-items: center; min-width: 0; }
+  .foundations__swatch { flex: 0 0 1rem; width: 1rem; height: var(--space-6); background: var(--swatch); transition: background-color 300ms var(--ease-ui); }
+  .foundations__radii { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); padding: var(--space-6) var(--space-5); background: var(--ap-paper); }
+  .foundations__radius { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); min-width: 0; color: var(--color-text-muted); }
+  .foundations__radius-shape { width: 100%; max-width: 5.25rem; height: 2.875rem; background: var(--ap-blue); border-radius: var(--sample-radius); }
+  .foundations__radius code { white-space: nowrap; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  @media (min-width: 36rem) {
+    .foundations__specimen, .foundations__colors { padding-inline: var(--space-8); }
+    .foundations__type-row { grid-template-columns: 6rem minmax(0, 1fr); min-height: 8rem; gap: var(--space-5); }
+    .foundations__type-row:last-of-type { min-height: 6rem; }
+    .foundations__token { flex-direction: column; gap: var(--space-1); }
+    .foundations__mapping { grid-template-columns: minmax(0, 1fr) var(--space-5) minmax(0, 1fr); gap: var(--space-4); }
+    .foundations code, .foundations__ramp-item { font-size: var(--text-small); }
+    .foundations__swatch { flex-basis: var(--space-6); width: var(--space-6); }
+    .foundations__ramp { gap: var(--space-2); }
+    .foundations__radii { padding: var(--space-8); gap: var(--space-6); }
+  }
+  @media (prefers-reduced-motion: reduce) { .foundations__sample, .foundations__swatch { transition: none; } }
+</style>
+
+<script>
+  import { uiText } from "../../../i18n/ui";
+
+  const scales = { mobile: { H1: 40, H2: 32, B1: 14 }, tablet: { H1: 56, H2: 40, B1: 16 }, desktop: { H1: 72, H2: 56, B1: 18 } };
+  const colors: Record<number, string> = { 100: "#D6E3EF", 500: "#265380", 900: "#041220" };
+
+  class PureAuraFoundations extends HTMLElement {
+    private cleanup?: AbortController;
+
+    connectedCallback() {
+      if (this.cleanup) return;
+      this.cleanup = new AbortController();
+      const { signal } = this.cleanup;
+      const status = this.querySelector<HTMLElement>("[data-foundations-status]")!;
+      const specimen = this.querySelector<HTMLElement>(".foundations__specimen")!;
+      const scaleButtons = [...this.querySelectorAll<HTMLButtonElement>("[data-type-scale]")];
+      const modeButtons = [...this.querySelectorAll<HTMLButtonElement>("[data-color-mode]")];
+
+      scaleButtons.forEach(button => button.addEventListener("click", () => {
+        const scale = button.dataset.typeScale as keyof typeof scales;
+        for (const [token, value] of Object.entries(scales[scale])) {
+          specimen.style.setProperty(`--ap-${token}`, `${value / 16}rem`);
+          this.querySelector<HTMLElement>(`[data-type-value="${token}"]`)!.textContent = `${value} px`;
+        }
+        scaleButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        status.textContent = `${uiText("Skala typografii")}: ${button.textContent}`;
+      }, { signal }));
+
+      modeButtons.forEach(button => button.addEventListener("click", () => {
+        const mode = button.dataset.colorMode!;
+        for (const alias of [100, 500, 900]) {
+          const core = mode === "dark" ? 1000 - alias : alias;
+          this.querySelector<HTMLElement>(`[data-core-token="${alias}"]`)!.textContent = `metalic_blue_${core}`;
+          this.querySelector<HTMLElement>(`[data-core-swatch="${alias}"]`)!.style.setProperty("--swatch", colors[core]);
+        }
+        this.querySelector<HTMLElement>("[data-mode-name]")!.textContent = `${mode} mode`;
+        modeButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        status.textContent = `${uiText("Tryb kolorystyczny")}: ${button.textContent}`;
+      }, { signal }));
+
+      this.querySelectorAll<HTMLElement>("[data-foundation-controls]").forEach(control => control.hidden = false);
+    }
+
+    disconnectedCallback() {
+      this.cleanup?.abort();
+      this.cleanup = undefined;
+    }
+  }
+
+  if (!customElements.get("pureaura-foundations")) customElements.define("pureaura-foundations", PureAuraFoundations);
+</script>

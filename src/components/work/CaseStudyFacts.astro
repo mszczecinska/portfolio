@@ -1,6 +1,6 @@
 ---
 interface Props {
-  items: readonly { title: string; text: string }[];
+  items: readonly { title: string; text: string; id?: string; link?: { href: string; label: string } }[];
   label?: string;
 }
 const { items, label = "Projekt w skrócie" } = Astro.props;
@@ -8,7 +8,15 @@ const { items, label = "Projekt w skrócie" } = Astro.props;
 
 <div class="case-intro__facts" role="group" aria-label={label}>
   <dl class="case-intro__facts-grid page-container">
-    {items.map(item => <div data-case-entry><dt class="type-label">{item.title}</dt><dd class="case-body">{item.text}</dd></div>)}
+    {items.map(item => (
+      <div id={item.id} data-case-entry>
+        <dt class="type-label">{item.title}</dt>
+        <dd class="case-body">
+          <span>{item.text}</span>
+          {item.link && <a href={item.link.href}>{item.link.label}</a>}
+        </dd>
+      </div>
+    ))}
   </dl>
 </div>
 
@@ -23,9 +31,11 @@ const { items, label = "Projekt w skrócie" } = Astro.props;
     padding: var(--space-4) calc(var(--page-gutter) + var(--space-3));
   }
   .case-intro__facts dt { font-size: 1.25rem; }
-  .case-intro__facts dd { margin: 0; }
+  .case-intro__facts dd { margin: 0; font-size: var(--text-small); line-height: var(--leading-body); text-wrap: pretty; }
+  .case-intro__facts dd a { display: block; width: fit-content; margin-top: var(--space-2); text-decoration: underline; text-underline-offset: .2em; }
   .case-intro__facts-grid > div + div { border-top: var(--border-width) solid var(--color-border); }
   @media (min-width: 64rem) {
+    .case-intro__facts dd { font-size: var(--text-body); }
     .case-intro__facts-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: var(--page-gutter); }
     .case-intro__facts-grid > div { gap: var(--space-6); padding: var(--space-12) var(--space-6); }
     .case-intro__facts-grid > div + div { border-top: 0; border-left: var(--border-width) solid var(--color-border); }
