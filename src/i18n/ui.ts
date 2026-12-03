@@ -2,6 +2,10 @@ import { keepPolishShortWords } from './typography.ts';
 
 // Keep interactive messages separate so the browser never downloads case studies.
 const messages: Record<string, string> = {
+  'Skala typografii': 'Typography scale',
+  'Tryb kolorystyczny': 'Colour mode',
+  'Pokaż siatkę': 'Show grid',
+  'Ukryj siatkę': 'Hide grid',
   'Skopiuj adres e-mail': 'Copy email address',
   'Skopiowano adres': 'Email address copied',
   'Skopiowano adres e-mail': 'Email address copied',

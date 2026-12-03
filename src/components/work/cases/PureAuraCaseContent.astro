@@ -1,0 +1,55 @@
+---
+import CaseStudySection from "../CaseStudySection.astro";
+import CaseStudyMedia from "../CaseStudyMedia.astro";
+import CaseStudyGallery from "../CaseStudyGallery.astro";
+import PureAuraDevices from "./PureAuraDevices.astro";
+import PureAuraFoundations from "./PureAuraFoundations.astro";
+import buttonConstruction from "../../../assets/case-studies/PureAura/button-construction.png";
+import cardConstruction from "../../../assets/case-studies/PureAura/card-construction.png";
+---
+
+<CaseStudySection id="process" title="Proces" layout="split" mediaSide="left">
+  <p>Zaczęłam od analizy briefu i assetów marki. Na ich podstawie określiłam paletę, typografię i kierunek wizualny. Następnie uporządkowałam te decyzje w strukturę tokenów, która stała się podstawą komponentów.</p>
+  <p>Pracowałam od fundamentów do ich zastosowania. Najpierw wspólne wartości i ich role, następnie komponenty, a na końcu responsywne layouty. Pozwoliło mi to prześledzić, jak decyzje na poziomie systemu wpływają na gotowy interfejs.</p>
+  <CaseStudyMedia slot="media" src="/assets/case-studies/pureaura/brand-drawn.mp4" kind="video" label="PureAura - od znaku marki do palety i typografii" />
+</CaseStudySection>
+
+<CaseStudySection id="foundations" title="Fundamenty systemu">
+  <p>Paletę i typografię wynikające z materiałów marki przełożyłam na wartości wykorzystywane w całej bibliotece. Rozdzieliłam je na tokeny core, przechowujące wartości bazowe oraz aliasy opisujące ich zastosowanie.</p>
+  <p>Taki podział oddziela konkretną wartość od jej funkcji w interfejsie. Komponent korzysta z przypisanej roli, dzięki czemu zmiany można wprowadzać na poziomie tokenów zamiast poprawiać każdy element osobno.</p>
+  <PureAuraFoundations slot="visuals" />
+</CaseStudySection>
+
+<CaseStudySection id="components" title="Komponenty">
+  <p>Komponenty budowałam na wspólnych tokenach i zmiennych. Figma Variables wykorzystałam zarówno do wariantów kolorystycznych, jak i wartości dostosowanych do różnych breakpointów. Dzięki temu mogłam adaptować elementy do mobile, tablet i desktop bez mnożenia osobnych wariantów dla każdej szerokości.</p>
+  <div slot="visuals" class="pureaura-components">
+    <CaseStudyGallery items={[
+      { src: "/assets/case-studies/pureaura/button-states.mp4", label: "PureAura - animacja stanów i kolorów przycisków", kind: "video", ratio: "960 / 600" },
+      { src: "/assets/case-studies/pureaura/toggle.mp4", label: "PureAura - animacja przełącznika", kind: "video", ratio: "960 / 600" },
+    ]} />
+    <div class="pureaura-construction">
+      <CaseStudyMedia zoomable src={buttonConstruction} ratio={`${buttonConstruction.width} / ${buttonConstruction.height}`} label="PureAura - rozmiary i siatka przycisków" sizes="(min-width: 1280px) 671px, (min-width: 1024px) 56vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)" />
+      <CaseStudyMedia zoomable src={cardConstruction} ratio={`${cardConstruction.width} / ${cardConstruction.height}`} label="PureAura - budowa i siatka karty produktu" sizes="(min-width: 1280px) 525px, (min-width: 1024px) 44vw, (min-width: 768px) calc(100vw - 64px), calc(100vw - 32px)" />
+    </div>
+  </div>
+</CaseStudySection>
+
+<CaseStudySection id="responsiveness" title="Responsywność">
+  <p>Bibliotekę zastosowałam następnie w layoutach e-commerce. Widoki pokazują, jak wspólne zasady zachowują spójność wizualną przy zmieniającej się przestrzeni i układzie treści.</p>
+  <PureAuraDevices slot="visuals" />
+</CaseStudySection>
+
+<CaseStudySection id="results" title="Rezultat i wnioski">
+  <p>Zbudowałam podstawy design systemu: tokeny, zmienne i komponenty, które zastosowałam w widokach e-commerce na mobile, tablet i desktop. Wspólne wartości pozwoliły zachować spójność między elementami i dostosować je do różnych szerokości ekranu.</p>
+  <p>Najważniejszą lekcją było projektowanie zależności między elementami. Nazewnictwo tokenów, przypisane role i struktura komponentów decydują o tym, jak łatwo można później zmieniać i rozwijać interfejs.</p>
+  <p>W dalszym rozwoju skupiłabym się na dokumentacji zachowań i dostępności komponentów oraz sprawdzeniu biblioteki podczas projektowania kolejnych ekranów.</p>
+</CaseStudySection>
+
+<style>
+  .pureaura-components { display: flex; flex-direction: column; gap: var(--space-16); }
+  .pureaura-construction { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); min-width: 0; }
+  @media (min-width: 64rem) {
+    .pureaura-components { gap: var(--space-20); }
+    .pureaura-construction { grid-template-columns: minmax(0, 1007fr) minmax(0, 788fr); }
+  }
+</style>

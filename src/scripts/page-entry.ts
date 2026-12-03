@@ -149,7 +149,9 @@ function enterPage(root: HTMLElement) {
   }
 
   if (root.matches(".home-page")) enterScrollContent(root, ".home-project__link");
-  if (root.matches(".about-page")) enterScrollContent(root, ".about-tools__grid li");
+  if (root.matches(".about-page")) {
+    enterScrollContent(root, "[data-about-entry]", enterContent, 0, entrance.stagger);
+  }
 
   // The original home entrance is the shared language: masked title lines,
   // followed by a lighter fade and short upward movement for supporting content.

@@ -30,7 +30,7 @@ const pagePairs = [
   ['/o-mnie', '/en/about'],
   ['/realizacje', '/en/work'],
   ['/eksperymenty', '/en/experiments'],
-  ...['akademia', 'aurapura', 'insightx', 'miropoix', 'mova', 'obrys', 'readyset']
+  ...['akademia', 'pureaura', 'insightx', 'miropoix', 'mova', 'obrys', 'readyset']
     .map(slug => [`/${slug}`, `/en/${slug}`]),
 ];
 const pageFile = path => new URL(`.${path.replace(/\/$/, '')}/index.html`, dist);
@@ -39,7 +39,7 @@ const readPage = path => readFile(pageFile(path), 'utf8');
 test('Polish pages keep short words together in rendered copy', async () => {
   const polish = await readPage('/');
   const english = await readPage('/en/');
-  assert.match(polish, /użytkowników z(?:&nbsp;|\u00a0)dopracowanym UI/);
+  assert.match(polish, /działają w(?:&nbsp;|\u00a0)praktyce/);
   assert.match(polish, /O(?:&nbsp;|\u00a0)mnie/);
   assert.match(english, /I design websites and apps/);
 });

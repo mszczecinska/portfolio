@@ -11,6 +11,7 @@ Podgląd lokalny: `bun dev`. Build: `bun run build`.
 
 - Dane projektów, teksty kart i wybór projektów na główną: `src/lib/projects.ts`.
 - Wspólne linki społecznościowe: `src/lib/social.ts`.
+- Interaktywne usługi na głównej są w `src/components/HomeServices.astro` (treść, układ i linki do projektów) oraz `src/scripts/home-services.ts` (obsługa podglądów i filmów). Każdy wiersz prowadzi do przykładu w case study. Sekcja pokazuje m.in. film OBRYS Studio przy stronach internetowych i animację przycisków PureAura przy Motion.
 - Filmy: WebM/VP9 i zapasowy MP4 z natywnym autoplay i `preload="metadata"`, podgląd `<nazwa>.poster.webp`, zatrzymywanie poza ekranem i widoczny przycisk ręcznego odtwarzania. Preferencja ograniczenia ruchu wyłącza autoplay; kontrolki pozostają dostępne.
 - Build automatycznie usuwa z `dist/_astro` nieużywane oryginały obrazów. Pliki źródłowe i wygenerowane warianty responsywne zostają. Mechanizm dotyczy obecnej strony statycznej; przy dynamicznym składaniu adresów obrazów należy go ponownie zweryfikować.
 - Przekierowania starych adresów są w `vercel.json`. Podgląd statyczny korzysta z tych samych celów. Sitemap zawiera tylko aktualne adresy.

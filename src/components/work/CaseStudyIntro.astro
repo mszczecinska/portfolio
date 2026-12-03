@@ -41,7 +41,7 @@ const hasLiveInfo = liveUnavailable || showLiveInfo;
       {(liveUrl || liveUnavailable) && <div class="case-intro__live" data-case-entry data-live-info={hasLiveInfo ? true : undefined}>
         {liveUnavailable ? (
           <button class="btn-primary case-intro__live-unavailable" type="button" aria-describedby="live-site-info" data-live-info-trigger>
-            Zobacz live <TablerIcon name="info-circle" class="size-5" />
+            O wdrożeniu <TablerIcon name="info-circle" class="size-5" />
           </button>
         ) : (
           <>
@@ -52,7 +52,7 @@ const hasLiveInfo = liveUnavailable || showLiveInfo;
           </>
         )}
         {hasLiveInfo && <span class="case-intro__tooltip" id="live-site-info" role="tooltip" hidden>
-          {liveUnavailable ? "Strona została wdrożona, ale obecnie jest niedostępna pod adresem klienta." : "Wdrożona strona może różnić się od prezentowanego projektu."}
+          {liveUnavailable ? "Klient opublikował stronę. Obecnie jej publiczny adres jest niedostępny." : "Wdrożona strona może różnić się od prezentowanego projektu."}
         </span>}
       </div>}
     </div>
